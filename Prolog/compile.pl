@@ -2240,7 +2240,13 @@ do_clever_stuff(Phase, TestPhase, SmLevel, Path, SubPass, CondPass,
 			    append(IdOpens, [LookupAct | SmLoop], Next),
 			    length(SpareFinishes, Count),
 			    append(SpareFinishes, [EndGen | LastStep], [_ | LastStepTail]);
-			  ShortedLoops = [make(_,_,_,_, [start_submodel(N,T,BP, vm_loop(_,_,_,_))])],
+			  ShortedLoops = [make(_,_,_,_, [start_submodel(N,T,BP, vm_loop(_,IndTypes,_,_))])],
+			  length(IndTypes, IndsNeeded),
+			  (IndsNeeded = Count -> true;
+		           find_all_comps(AssocModel, IdCond),
+		           caption_for(AssocModel, IdCapt),	
+			   throw(index_count_mismatch(IdCapt, N, IndsNeeded, Count))),
+			 
 			 % looking up instance in a vm model -- open as simple
 			    SmLoop = [],
 			    get_pass_ends(sm(N,T,BP, vm_retrieve(N, Count, Lookups)),

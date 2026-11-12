@@ -585,7 +585,10 @@ set msgs(missing_boundary_cond_message) [tr. {Submodel "%1$s" contains the follo
 set msgs(missing_boundary_cond_detail) [tr. {This means that they form a loop of influences and all take their data type from the previous one. Such a loop must have a boundary condition, e.g., a value that is used initially, and which sets the data type of the other values.}]
 
 set msgs(bad_instance_lookup_title) [tr. {Problem with model}]
-set msgs(bad_instance_lookup_message) [tr. {This model includes an attempt to use base instance lookup for the association submodel "%1$s". This cannot be done because index(1) in this submodel is the index of a variable-membership submodel other than itself, and therefore not an array subscript.}]
+set msgs(bad_instance_lookup_message) [tr. {This model includes an attempt to use base instance lookup for the association submodel "%1$s". This cannot be done because the base submodel does not have enough dimensions to match the number of indices being looked up.}]
+
+set msgs(index_count_mismatch_title) [tr. {Problem with model}]
+set msgs(index_count_mismatch_message) [tr. {This model includes an attempt to use base instance lookup for the association submodel "%1$s". This cannot be done because "%2$s" is a variable-membership base submodel so you need to provide all its indices, and there are %3$s but the association condition specifies %4$s.}]
 
 set msgs(has_hanging_influence_title) [tr. {Problem with model}]
 set msgs(has_hanging_influence_message) [tr. {Submodel "%1$s" contains component "%2$s" which has an incoming influence that is left hanging at a submodel boundary, so its equation has no value to use for formal parameter "%3$s".}]
