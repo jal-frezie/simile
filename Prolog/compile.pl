@@ -2227,17 +2227,14 @@ do_clever_stuff(Phase, TestPhase, SmLevel, Path, SubPass, CondPass,
 		    /* check condition is for this level...oh sod it */
 		    count_and_list_lookups(IxExpr, Count, Lookups),
 		    /* find last looping construct */
-		    (append(MainLoops, SmLoop, OpenLoops),
-		     append(OuterLoops, ShortedLoops, MainLoops),
-		        (length(ShortedLoops, Count),
-			    member(SmLoop,
-				   [[make(_,_,_,_, [start_submodel(_,_,_,_)])],
-				    []]),
+		    (append(OuterLoops, ShortedLoops, OpenLoops),
+		        (ShortedLoops = [make(_,_,_,_, [open_index(_,_)]) | _],
 			    append_atoms(Submodel, cond, IdVar),
 			    assign_and_test_limit(IdVar, ShortedLoops, Lookups,
-						  Instructs, ExistTest),
+						  Instructs, SmLvls, ExistTest),
+			    length(Instructs, Count),
 			    LookupAct = make(none, []-_, _,_, Instructs),
-			    append(IdOpens, [LookupAct | SmLoop], Next),
+			    append(IdOpens, [LookupAct | SmLvls], Next),
 			    length(SpareFinishes, Count),
 			    append(SpareFinishes, [EndGen | LastStep], [_ | LastStepTail]);
 			  ShortedLoops = [make(_,_,_,_, [start_submodel(N,T,BP, vm_loop(_,IndTypes,_,_))])],
@@ -2248,7 +2245,6 @@ do_clever_stuff(Phase, TestPhase, SmLevel, Path, SubPass, CondPass,
 			   throw(index_count_mismatch(IdCapt, N, IndsNeeded, Count))),
 			 
 			 % looking up instance in a vm model -- open as simple
-			    SmLoop = [],
 			    get_pass_ends(sm(N,T,BP, vm_retrieve(N, Count, Lookups)),
 					  LookupLoop, LookupEnd),
 			    StartLookup = make(_,_,_,_, [start_submodel(N,T,BP,vm_loop(start_only, _,_,_))]),
@@ -2301,18 +2297,22 @@ count_and_list_lookups(Eqn, N, Eqns) :-
 	  N = 1,
 	    Eqns = [Eqn-1].
 
-assign_and_test_limit(_, [], [], [], 1).
+assign_and_test_limit(_, [], [], [], [], 1).
+assign_and_test_limit(IdVar, [SmLvl | R1], R2, R3, [SmLvl | R4], R5) :-
+    SmLvl = make(_,_,_,_, [start_submodel(_,_,_,_)]),
+    assign_and_test_limit(IdVar, R1, R2, R3, R4, R5).
+
 assign_and_test_limit(IdVar, [make(_,_,_,_, [open_index(IdRef, Bound)]) | R1],
 		      [IxExpr | R2], [assign(IdRef, IxExpr) | R3],
-		      IxExpr>=0 && IxExpr<UpBound && R4) :-
+		      R4, IxExpr>=0 && IxExpr<UpBound && R5) :-
                       % above inequalities different for index0
 	(Bound = pra_bound(PraPtr, PraName),
 	    append_atoms(PraName, made, MadeBound),
 	    UpBound = arr(PraPtr, MadeBound, []);
-	  UpBound = Bound),
-	length(R1, CIdx), 
+	  UpBound = Bound), 
 	IdRef = arr('', IdVar, [CIdx]),
-	assign_and_test_limit(IdVar, R1, R2, R3, R4).
+	assign_and_test_limit(IdVar, R1, R2, R3, R4, R5),
+	length(R3, CIdx).
 
 indices_direct([MPtr | Inds], ind(IPtr, N), Ind, 0) :-
 	MPtr == IPtr,
