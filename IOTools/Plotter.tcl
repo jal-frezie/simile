@@ -706,14 +706,14 @@ namespace eval ::$keyValue {
 #         if {![winfo exists .popup]} {
 #             toplevel .popup -width 1 -height 1 -bd 2 -relief raised
 #             wm overrideredirect .popup 1 
-	set msg "$caption, run $rc\n\
+	set msg "$caption, run $rc\n"
+	if {[array size stack]} {
+	    append msg "and [array size stack] more\n"
+	}
+        append msg "\
                 x     : $nearesttime\n\
                 y     : [lindex $trVals end]\n\
                 last y: $lastval"
-	if {[array size stack]} {
-	    append msg "\n\
-	        and [array size stack] more"
-	}
 	AddPopupMessage $msg \#ffffc0
 #             pack [message .popup.message -aspect 400 -bg \#ffffc0] \
 #                     -fill x -expand true
