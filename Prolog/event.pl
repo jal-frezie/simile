@@ -769,9 +769,13 @@ finish_old_edit(NextEdit) :-
 		 (Name = '',
 		  	query(invisible_caption(OldName), warning, top,
 			      [ok], _);
-		     cannot_call_in(Parent, Name),
-			query(caption_clash(OldName, Name), warning, top,
-			      [ok], _);
+		    (Auncle = Parent;
+		     m_class><equivalent_arcs(RenamedNode, AlsoUnique),
+		       find_all_comps(Auncle, AlsoUnique)),
+		      cannot_call_in(Auncle, Name),
+		      caption_for(Auncle, ClashLocn),
+		      query(caption_clash(ClashLocn, OldName, Name), warning,
+			    top, [ok], _);
 		    name(Name, NameStr),
 			member(DodgyChr, "\\./"),
 			member(DodgyChr, NameStr),

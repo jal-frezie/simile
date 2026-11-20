@@ -773,9 +773,9 @@ set msgs(invisible_caption_title) [tr. {Problem renaming component}]
 set msgs(invisible_caption_message) [tr. {Component %1$s cannot be renamed to an empty string or one consisting only of whitespace.}]
 
 set msgs(caption_clash_title) [tr. {Problem renaming component}]
-set msgs(caption_clash_message) [tr. {Component %1$s cannot be renamed %2$s.}]
-set msgs(caption_clash_detail) [tr. {The parent model of %1$s already contains a component called %2$s.}]
-set msgs(caption_clash_full) [tr. {You are not allowed more than one component with the same caption in any one submodel.}]
+set msgs(caption_clash_message) [tr. {Component %2$s cannot be renamed %3$s.}]
+set msgs(caption_clash_detail) [tr. {Submodel %1$s already contains a component called %3$s.}]
+set msgs(caption_clash_full) [tr. {You are not allowed more than one component with the same caption in any one submodel, or passing through the same submodel if a multi-section link.}]
 
 set msgs(dodgy_chars_title) [tr. {Problem renaming component}]
 set msgs(dodgy_chars_message) [tr. {Component %1$s cannot be renamed %2$s.}]
