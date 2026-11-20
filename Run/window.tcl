@@ -55,7 +55,7 @@ proc FindObj { winId x y } {
     set canx [Scale $winId $x]
     set cany [Scale $winId $y]
     
-    return [ExtractPrologName $winId [GetClickedObj $winId $canx $cany 15]]
+    return [ExtractPrologName $winId [GetClickedObj $winId $canx $cany 5]]
     # error allowance of 15 should be 1 default grid cell
 }
 
