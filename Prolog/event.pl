@@ -721,13 +721,16 @@ will continue the line (not always the case when in line-entry modes
 because it might have started at the wrong place). */
 
 do_linear(Ltype, Start_thing) :-
-	(can_start(Ltype, Start_thing), !,
+	((Ltype = influence; can_start(Ltype, Start_thing)), !,
 		highlight(Start_thing, 1),
 		(Ltype = influence, Start_thing is_of_sort has_bowtie,
 		    (implicit_function(Start_thing, Fn);
 			add_implicit_function(Start_thing, Fn)), !,
 		    set_line_start_obj(Fn);
-		  set_line_start_obj(Start_thing)),
+		 (Ltype = influence, find_type(Start_thing, influence)  ->
+		      m_class><initiates(Start_thing, Source);
+		  Source = Start_thing),
+		 set_line_start_obj(Source)),
 		advance_phase_to(action_choice);
 	highlight(Start_thing, 0),
 		advance_phase_to(barge)).
