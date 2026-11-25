@@ -647,9 +647,9 @@ proc ChangeRegion {w l t r b} {
     set allowScrollBar [winfo reqwidth [winfo parent $w].yscroll]
     set vw [expr {0.0+$window_info($w,width)-$allowScrollBar}]
     set vh [expr {0.0+$window_info($w,height)-$allowScrollBar}]
-#    set hcomp [expr {[Unscale $w $vw]/($r - $l)}]
-#    set vcomp [expr {[Unscale $w $vh]/($b - $t)}]
-#    set comp [expr $hcomp>$vcomp?$hcomp:$vcomp]
+    set hcomp [expr {[Unscale $w $vw]/($r - $l)}]
+    set vcomp [expr {[Unscale $w $vh]/($b - $t)}]
+    set comp [expr $hcomp>$vcomp?$hcomp:$vcomp]
 # these ensure new region at least as big as window
     set hSpare [expr {max(([Unscale $w $vw]+$l-$r)/2,0)}]
     set vSpare [expr {max(([Unscale $w $vh]+$t-$b)/2,0)}]
@@ -657,12 +657,12 @@ proc ChangeRegion {w l t r b} {
 				  [expr {$r+$hSpare}] [expr {$b+$vSpare}]]]
     $w configure -scrollregion $newReg
     eval {ResizeBackgnd $w} $newReg
-    SetSpace $w $vw $vh
     #ShowMess debug info "Just done [$w coords 1]" ok
     #    puts $comp
-#    if {$comp>1.01} {
-#        DoZoom $w $comp 0
-#    }
+    if {$comp>1.01} {
+        DoZoom $w 1 0 ;# leaves model same size but activates space around it
+# or DoZoom $w $comp 0 to auto zoom small model when opened in larger window	
+    }
 }
 
 #######################################################################
