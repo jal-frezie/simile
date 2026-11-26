@@ -659,7 +659,7 @@ proc ChangeRegion {w l t r b} {
     eval {ResizeBackgnd $w} $newReg
     #ShowMess debug info "Just done [$w coords 1]" ok
     #    puts $comp
-    if {$comp>1.01} {
+    if {$comp>1.01 && $window_info($w,is_top_level)} {
         DoZoom $w 1 0 ;# leaves model same size but activates space around it
 # or DoZoom $w $comp 0 to auto zoom small model when opened in larger window	
     }

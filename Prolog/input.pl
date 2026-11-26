@@ -31,12 +31,12 @@ tk_make_desktop_node(Headless) :-
 
 tk_undo(Cur, Wids) :-
 	nth0(Cur, Wids, Wid),
-%	finish_window_resize, (can mess up effect?)
+	finish_window_resize, %(can mess up effect?)
 	undo_edit(Wid, Wids).
 
 tk_redo(Cur, Wids) :-
 	nth0(Cur, Wids, Wid),
-%	finish_window_resize,
+%	finish_window_resize, wtf? if that added a move there would be no redo
 	redo_edit(Wid, Wids).
 
 tk_get_info(Comp, What) :-
