@@ -38,10 +38,12 @@ move_components(OldParent, Migrants, California) :-
 			add_section(California, sink, in, Migrant, Source, Dest),
 			fail);
 */
+         member(DoingInfs, [false, true]),
 	    ((Arc is_connector from Migrant to End,
 	            Fix = sink;
 	        Arc is_connector from End to Migrant,
 	      Fix = source),
+             (DoingInfs -> find_type(Arc, influence); \+ find_type(Arc, influence)),
 		\+ member(End, Migrants),
 %		\+ member(Arc, Migrants),
 		\+ (Arc has_type influence,
