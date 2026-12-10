@@ -122,10 +122,12 @@ t3 = estimate of next initial increment
     extras->t1 = extras->t1/dts[step];
     return result;
   case 5: case 6:
-    if ((useLims & 1) && comp<min && comp-extras->t2>=min) {
+    if ((useLims & 1) && comp<min && comp-extras->t2>=min ||
+	isnan(comp) && !isnan(comp-extras->t2)) {
       userStop.targetId = -graphId;
       report_context();
-    } else if ((useLims & 2) && comp>max && comp-extras->t2<=max) {
+    } else if ((useLims & 2) && comp>max && comp-extras->t2<=max ||
+	isinf(comp) && !isinf(comp-extras->t2)) {
       userStop.targetId = graphId;
       report_context();
     }
