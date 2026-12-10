@@ -372,6 +372,10 @@ void get_string_for_error(char *spare, int error) {
     sprintf(spare, "max");
   } else if (error == -96) {
     sprintf(spare, "min");
+  } else if (error == -95) {
+    sprintf(spare, "inf");
+  } else if (error == -94) {
+    sprintf(spare, "nan");
   } else if (error < 0) {
     sprintf(spare, "Illegal operation signal %d", -error);
   } else {
@@ -389,7 +393,7 @@ Tcl_Obj* make_exec_error(Tcl_Interp* interp, int excpNo, const char* phase,
   tgtList=Tcl_NewListObj(0, NULL);
   get_string_for_error(complaint, excpNo);
 
-  if (excpNo <= -96 && excpNo > -99) // event exits inner loop
+  if (excpNo <= -94 && excpNo > -99) // event exits inner loop
     Tcl_ListObjAppendElement(interp, errList, Tcl_NewIntObj(-1));
   else 
     Tcl_ListObjAppendElement(interp, errList, 
@@ -1188,7 +1192,7 @@ FINDABLE int checkmodelCmd(ClientData clientData, Tcl_Interp *interp,
 					     name_in_line(modelType, 
 							  errorBlk->targetId),
 					     errorBlk->timeOfCrime, 1));
-      if (errorBlk->excpNo <= -96 && errorBlk->excpNo > -99) 
+      if (errorBlk->excpNo <= -94 && errorBlk->excpNo > -99) 
 // event exits inner loop
 	return TCL_OK;
       return TCL_ERROR;

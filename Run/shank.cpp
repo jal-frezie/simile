@@ -1819,6 +1819,21 @@ excpData* ExecutingModel::ExecuteInstance(int how_int, double start,
     SetdT(0, 5+(how_int==RUNGE_KUTTA)); 
     // now limit events will actually affect the model
     userDefStop->targetId = 0; // will be what actually fired
+    if (pause_out_of_range) {
+      keeper = userDefStop->targetId; // incase event to finish next step
+      userDefStop->targetId = 0;
+      // calling update with step 5/6 checks values within range
+      loadedInst->ctxCount = 0;
+      loadedInst->updatemodel(wee_phase);
+      if (userDefStop->targetId) {
+	report_events(loadedInst->ctxCount, loadedInst->ctxSaved,
+		      0, NULL, NULL);
+	userDefStop->excpNo = -94 - (userDefStop->targetId & 0x03);
+	userDefStop->targetId >>= 2;
+	break;
+      }
+      userDefStop->targetId = keeper;
+    }
     loadedInst->event_predict = xtime + 1.125*freq; // > max for next step 
     // limit of period of interest
     if (loadedInst->do_evalmodel(big_phase)) break;
@@ -1835,25 +1850,6 @@ excpData* ExecutingModel::ExecuteInstance(int how_int, double start,
       userDefStop->excpNo = -98;
       break;
       //	printf("Event %d at %f\n", userDefStop->targetId, xtime);
-    }
-    if (pause_out_of_range) {
-      keeper = userDefStop->targetId; // incase event to finish next step
-      userDefStop->targetId = 0;
-      // calling update with step 5/6 checks values within range
-      loadedInst->ctxCount = 0;
-      loadedInst->updatemodel(wee_phase);
-      if (userDefStop->targetId) {
-	report_events(loadedInst->ctxCount, loadedInst->ctxSaved,
-		      0, NULL, NULL);
-	if (userDefStop->targetId>0)
-	  userDefStop->excpNo = -97;
-	else {
-	  userDefStop->targetId =-userDefStop->targetId;
-	  userDefStop->excpNo = -96;
-	}
-	break;
-      }
-      userDefStop->targetId = keeper;
     }
     if (paused) {
     // always go to make sure time is right

@@ -103,7 +103,7 @@ typedef unsigned char BOOLEAN;
 #define USEGRAPH       23
 
 // Identifier
-#define MDL_OBJ_VERS 7.05
+#define MDL_OBJ_VERS 7.0503
 
 #define SIMILE_VERSION	"7.5"
 #define NEST 32

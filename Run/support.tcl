@@ -154,6 +154,12 @@ proc ExplainError {myNode errList origError} {
 	} max {
 	    set problem "the compartment value went above its maximum"
 	    set severity 0
+	} inf {
+	    set problem "the compartment value became (-)Inf"
+	    set severity 0
+	} nan {
+	    set problem "the compartment value became (-)NaN"
+	    set severity 0
 	} "Illegal operation signal *" {
 	    set code [lindex $whoopsie end]
 	    set which [lindex {SIGEOF SIGHUP SIGINT SIGQUIT SIGILL SIGTRAP 

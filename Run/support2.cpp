@@ -122,16 +122,22 @@ t3 = estimate of next initial increment
     extras->t1 = extras->t1/dts[step];
     return result;
   case 5: case 6:
-    if ((useLims & 1) && comp<min && comp-extras->t2>=min ||
-	isnan(comp) && !isnan(comp-extras->t2)) {
-      userStop.targetId = -graphId;
+    userStop.targetId = -1;
+    if ((useLims & 1) && comp<min && comp-extras->t2>=min)
+      userStop.targetId = 2;
+    if (isnan(comp))
+      userStop.targetId = 0;
+    if ((useLims & 2) && comp>max && comp-extras->t2<=max)
+      userStop.targetId = 3;
+    if (isinf(comp))
+      userStop.targetId = 1;
+    if (userStop.targetId != -1) {
+      userStop.targetId |= (graphId << 2);
+      printf("Made code %d from %d\n", userStop.targetId, graphId);
       report_context();
-    } else if ((useLims & 2) && comp>max && comp-extras->t2<=max ||
-	isinf(comp) && !isinf(comp-extras->t2)) {
-      userStop.targetId = graphId;
-      report_context();
-    }
-   return 0;
+    } else
+      userStop.targetId = 0;
+    return 0;
   case -1: // undoes previous change Euler
     result = extras->t2;
     extras->t3 = dv;
