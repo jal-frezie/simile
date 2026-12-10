@@ -1100,10 +1100,13 @@ spread_dims(Node) :-
 	     applies_in(Obj, eqn_units, DoingUnits),
 	    (Err = [],
 	     (default_units(Node, DefBase, _DefDims) ->
-		  DefCheckLevel = 1, % was 2 when units on but we want to
+		  (DoingUnits = 'No' ->
+                    DefCheckLevel = 1;
+                   DefCheckLevel = 2), % was 2 when units on but we want to
 		  % propagate to compartment even if transports mismatch
-		  check_unit(Type, DefBase, DefCheckLevel, []),
-                  OnwardType = DefBase; OnwardType = Type),
+		  dialogue><appropriate_units(GivenUnits, DefBase, Type, 
+					      DefCheckLevel, OnwardType, _, []);
+	     OnwardType = Type),
 		(get_actual_sizes(Node, FoundArray, bare, _, Array, _),
 		    get_actual_sizes(Node, GivenArray, bare, _, Array, _) ->
 		    UseArray = GivenArray;
