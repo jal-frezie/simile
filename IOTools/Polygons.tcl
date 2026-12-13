@@ -469,7 +469,9 @@ namespace eval ::polygon375 {
 	if {$fit} {
 	    if {![GoodFit $useNodes($winId,min) $useNodes($winId,max) \
 		      $useNodes($winId,datamin) $useNodes($winId,datamax)] && \
-		    !$useNodes($winId,ETCount)} { ;# do not tweak scale if ETs
+		    !$useNodes($winId,ETCount) && \
+		    $useNodes($winId,nswatches) != $useNodes($winId,range)+1} {
+		;# do not tweak scale if swatch per ET or per int
 		::graphtools::AxisRound \
 		    $useNodes($winId,datamin) $useNodes($winId,datamax) 0 \
 		    useNodes($winId,min) useNodes($winId,max) s1 s2 s3 s4 s5
