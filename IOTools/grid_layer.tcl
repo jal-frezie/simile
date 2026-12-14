@@ -205,7 +205,7 @@ oo::class create iotool::$newLayerClass {
 			set useNodes($winId,state) display1
 		    }
 		} display1 {
-                    NumDistinct $winId $compon
+                    my NumDistinct $winId $compon
                     set useNodes(nC,colvals) $compon
 		    set useNodes($winId,colvals) $path ;# not that it gets used
 		    my FinishClicking
