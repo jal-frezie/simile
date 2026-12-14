@@ -131,8 +131,10 @@ oo::class create iotool::$newHelperClass {
 
     method helperLeaf {node hlpr add} {
 	if {![info exists curHelpers($node)]} return
-	set id [[info object class $hlpr] identify]
-	array set hlprIcons {Plotter graph \
+	set tbl $winId.inspFrame.table
+	if {$add} {
+	    set id [[info object class $hlpr] identify]
+	    array set hlprIcons {Plotter graph \
 				 "XY Plotter" plotxy \
 				 "Polygon diagram" polys \
 				 "Data table" table \
@@ -142,11 +144,9 @@ oo::class create iotool::$newHelperClass {
 				 "Slider control" slider \
 				 "Multi-layer 2-D display" multi \
 				 "3-D Shape Plotter" 3d_objects}
-	if {[catch {set img $hlprIcons($id)}]} {
-	    set img display
-	}
-	set tbl $winId.inspFrame.table
-	if {$add} {
+	    if {[catch {set img $hlprIcons($id)}]} {
+		set img display
+	    }
 	    $tbl cellconfigure $node,1 -image $::iconImages($img)
 	    set curHelpers($node) $hlpr
 	} else {
