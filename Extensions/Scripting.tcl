@@ -550,13 +550,14 @@ oo::class create iotool::Layer {
 	#ShowMess debug info "Killing $winId" ok
 	global helperTable
 
-	if {[string equal [self object] [$modelInst hasClicks]]} {
+	set me [self object]
+	if {[string equal $me [$modelInst hasClicks]]} {
 	    $modelInst releaseClicks
 	}
-	foreach node $helperTable([self object],foci) {
-	    $::runState([my GetNode],inspId) helperLeaf $node [self object] 0
+	foreach node $helperTable($me,foci) {
+	    $::runState([my GetNode],inspId) helperLeaf $node $me 0
 	}
-	unset helperTable([self object],foci)
+	unset helperTable($me,foci)
 	if {[winfo exists $winId]} {
 	    $winId delete [namespace tail [self object]].main
 	    $winId delete [namespace tail [self object]].legend
